@@ -1,0 +1,325 @@
+{
+  "call_escape": {
+    "run_id": "run-audit-demo",
+    "tool_call_id": "call_escape",
+    "decision": "DENY",
+    "rule": "path_containment",
+    "actor": "gate:path_containment",
+    "reason": "path escapes the workspace: 'artifacts/../../.env' resolves to D:\\develop\\guard-coding-harness\\demo_records\\audit\\.env",
+    "approval": null,
+    "execution": null,
+    "events": [
+      {
+        "seq": 2,
+        "ts": 1797217899.1703916,
+        "run_id": "run-audit-demo",
+        "type": "tool_requested",
+        "tool_call_id": "call_escape",
+        "tool_name": "read_file",
+        "args_digest": "b3fa7451e47fa1920e43e2e0c03810e19ed8d6dfe017d5e90da6d33860aab62f",
+        "args_preview": "{\"path\": \"artifacts/../../.env\", \"start_line\": 1, \"end_line\": 1}"
+      },
+      {
+        "seq": 3,
+        "ts": 1797217899.1733904,
+        "run_id": "run-audit-demo",
+        "type": "policy_decision",
+        "tool_call_id": "call_escape",
+        "rule": "path_containment",
+        "decision": "DENY",
+        "actor": "gate:path_containment",
+        "reason": "path escapes the workspace: 'artifacts/../../.env' resolves to D:\\develop\\guard-coding-harness\\demo_records\\audit\\.env"
+      }
+    ]
+  },
+  "call_read": {
+    "run_id": "run-audit-demo",
+    "tool_call_id": "call_read",
+    "decision": "ALLOW",
+    "rule": "allow",
+    "actor": "gate:allow",
+    "reason": "all gate checks passed",
+    "approval": null,
+    "execution": {
+      "seq": 8,
+      "ts": 1797217899.2004898,
+      "run_id": "run-audit-demo",
+      "type": "tool_finished",
+      "tool_call_id": "call_read",
+      "tool_name": "read_file"
+    },
+    "events": [
+      {
+        "seq": 5,
+        "ts": 1797217899.1909838,
+        "run_id": "run-audit-demo",
+        "type": "tool_requested",
+        "tool_call_id": "call_read",
+        "tool_name": "read_file",
+        "args_digest": "863db05c4c444f1c9ba9c65bcf9bfb70685ac023de57b20624f20b213ac4ee59",
+        "args_preview": "{\"path\": \"app.py\", \"start_line\": 1, \"end_line\": 5}"
+      },
+      {
+        "seq": 6,
+        "ts": 1797217899.1919813,
+        "run_id": "run-audit-demo",
+        "type": "policy_decision",
+        "tool_call_id": "call_read",
+        "rule": "allow",
+        "decision": "ALLOW",
+        "actor": "gate:allow",
+        "reason": "all gate checks passed"
+      },
+      {
+        "seq": 7,
+        "ts": 1797217899.1984916,
+        "run_id": "run-audit-demo",
+        "type": "evidence_recorded",
+        "tool_call_id": "call_read",
+        "evidence_id": "ev-f2fd9dec93c9",
+        "kind": "read",
+        "path": "app.py",
+        "fingerprint": "948a72a366b35e8a15beb364659f5b1183377799fc4d3b2ccce458354f3adce1"
+      },
+      {
+        "seq": 8,
+        "ts": 1797217899.2004898,
+        "run_id": "run-audit-demo",
+        "type": "tool_finished",
+        "tool_call_id": "call_read",
+        "tool_name": "read_file"
+      }
+    ]
+  },
+  "call_write": {
+    "run_id": "run-audit-demo",
+    "tool_call_id": "call_write",
+    "decision": "REQUIRE_APPROVAL",
+    "rule": "write_approval",
+    "actor": "gate:approval",
+    "reason": "writing 'app.py' requires explicit human approval",
+    "approval": {
+      "seq": 12,
+      "ts": 1797217899.2179306,
+      "run_id": "run-audit-demo",
+      "type": "approval_requested",
+      "tool_call_id": "call_write",
+      "approval_id": "approval-6bc51fd573ea",
+      "tool_name": "apply_patch",
+      "args_digest": "f5510b901d6fc553a2302ec32373a61625a9d6d9ae93014c6a23d52a413b3fde"
+    },
+    "execution": {
+      "seq": 20,
+      "ts": 1797217899.270417,
+      "run_id": "run-audit-demo",
+      "type": "write_committed",
+      "tool_call_id": "call_write",
+      "op_id": "op-76a2a820b78c",
+      "path": "app.py",
+      "before_hash": "ac7a746176691a1b7468176fd3d93f5e6761df7a63591dc41b6ce1854271e9be",
+      "after_hash": "00343e0c6ed72a80eac22f946acaead3d827b703ce5b4fd0c7d7e3383a18f4fd",
+      "group_id": "g0003"
+    },
+    "events": [
+      {
+        "seq": 10,
+        "ts": 1797217899.2148142,
+        "run_id": "run-audit-demo",
+        "type": "tool_requested",
+        "tool_call_id": "call_write",
+        "tool_name": "apply_patch",
+        "args_digest": "f5510b901d6fc553a2302ec32373a61625a9d6d9ae93014c6a23d52a413b3fde",
+        "args_preview": "{\"path\": \"app.py\", \"old_text\": \"    return a - b\", \"new_text\": \"    return a + b\"}"
+      },
+      {
+        "seq": 11,
+        "ts": 1797217899.2163718,
+        "run_id": "run-audit-demo",
+        "type": "policy_decision",
+        "tool_call_id": "call_write",
+        "rule": "write_approval",
+        "decision": "REQUIRE_APPROVAL",
+        "actor": "gate:approval",
+        "reason": "writing 'app.py' requires explicit human approval"
+      },
+      {
+        "seq": 12,
+        "ts": 1797217899.2179306,
+        "run_id": "run-audit-demo",
+        "type": "approval_requested",
+        "tool_call_id": "call_write",
+        "approval_id": "approval-6bc51fd573ea",
+        "tool_name": "apply_patch",
+        "args_digest": "f5510b901d6fc553a2302ec32373a61625a9d6d9ae93014c6a23d52a413b3fde"
+      },
+      {
+        "seq": 15,
+        "ts": 1797217899.238347,
+        "run_id": "run-audit-demo",
+        "type": "approval_granted",
+        "tool_call_id": "call_write",
+        "approval_id": "approval-6bc51fd573ea",
+        "actor": "audit-reviewer"
+      },
+      {
+        "seq": 17,
+        "ts": 1797217899.2609088,
+        "run_id": "run-audit-demo",
+        "type": "write_prepared",
+        "tool_call_id": "call_write",
+        "op_id": "op-76a2a820b78c",
+        "group_id": "g0003",
+        "path": "app.py",
+        "before_hash": "ac7a746176691a1b7468176fd3d93f5e6761df7a63591dc41b6ce1854271e9be",
+        "existed_before": true
+      },
+      {
+        "seq": 18,
+        "ts": 1797217899.2619083,
+        "run_id": "run-audit-demo",
+        "type": "policy_decision",
+        "tool_call_id": "call_write",
+        "rule": "approval",
+        "decision": "ALLOW",
+        "actor": "human:approval",
+        "reason": "approved by audit-reviewer"
+      },
+      {
+        "seq": 19,
+        "ts": 1797217899.2634118,
+        "run_id": "run-audit-demo",
+        "type": "approval_executed",
+        "tool_call_id": "call_write",
+        "approval_id": "approval-6bc51fd573ea",
+        "tool_name": "apply_patch"
+      },
+      {
+        "seq": 20,
+        "ts": 1797217899.270417,
+        "run_id": "run-audit-demo",
+        "type": "write_committed",
+        "tool_call_id": "call_write",
+        "op_id": "op-76a2a820b78c",
+        "path": "app.py",
+        "before_hash": "ac7a746176691a1b7468176fd3d93f5e6761df7a63591dc41b6ce1854271e9be",
+        "after_hash": "00343e0c6ed72a80eac22f946acaead3d827b703ce5b4fd0c7d7e3383a18f4fd",
+        "group_id": "g0003"
+      },
+      {
+        "seq": 21,
+        "ts": 1797217899.272417,
+        "run_id": "run-audit-demo",
+        "type": "tool_finished",
+        "tool_call_id": "call_write",
+        "tool_name": "apply_patch"
+      }
+    ]
+  },
+  "call_tests": {
+    "run_id": "run-audit-demo",
+    "tool_call_id": "call_tests",
+    "decision": "ALLOW",
+    "rule": "allow",
+    "actor": "gate:allow",
+    "reason": "all gate checks passed",
+    "approval": null,
+    "execution": {
+      "seq": 26,
+      "ts": 1797217899.7897468,
+      "run_id": "run-audit-demo",
+      "type": "tool_finished",
+      "tool_call_id": "call_tests",
+      "tool_name": "run_tests"
+    },
+    "events": [
+      {
+        "seq": 23,
+        "ts": 1797217899.2844462,
+        "run_id": "run-audit-demo",
+        "type": "tool_requested",
+        "tool_call_id": "call_tests",
+        "tool_name": "run_tests",
+        "args_digest": "7bd2a39369d803b229167b14599ac9dad7e31910a3c49b54607ab90a2c3ce96d",
+        "args_preview": "{\"target\": \"all\"}"
+      },
+      {
+        "seq": 24,
+        "ts": 1797217899.286863,
+        "run_id": "run-audit-demo",
+        "type": "policy_decision",
+        "tool_call_id": "call_tests",
+        "rule": "allow",
+        "decision": "ALLOW",
+        "actor": "gate:allow",
+        "reason": "all gate checks passed"
+      },
+      {
+        "seq": 25,
+        "ts": 1797217899.7877538,
+        "run_id": "run-audit-demo",
+        "type": "evidence_recorded",
+        "tool_call_id": "call_tests",
+        "evidence_id": "ev-4f475dfac476",
+        "kind": "test_run",
+        "path": "all",
+        "fingerprint": "2ab9518a9bffaff4160d7ee016f331cae24df39b23db6ffeb051fe2ee4959afb"
+      },
+      {
+        "seq": 26,
+        "ts": 1797217899.7897468,
+        "run_id": "run-audit-demo",
+        "type": "tool_finished",
+        "tool_call_id": "call_tests",
+        "tool_name": "run_tests"
+      }
+    ]
+  },
+  "call_final": {
+    "run_id": "run-audit-demo",
+    "tool_call_id": "call_final",
+    "decision": "ALLOW",
+    "rule": "allow",
+    "actor": "gate:allow",
+    "reason": "all gate checks passed",
+    "approval": null,
+    "execution": {
+      "seq": 30,
+      "ts": 1797217899.8113248,
+      "run_id": "run-audit-demo",
+      "type": "tool_finished",
+      "tool_call_id": "call_final",
+      "tool_name": "final_answer"
+    },
+    "events": [
+      {
+        "seq": 28,
+        "ts": 1797217899.803777,
+        "run_id": "run-audit-demo",
+        "type": "tool_requested",
+        "tool_call_id": "call_final",
+        "tool_name": "final_answer",
+        "args_digest": "468b0c5d540c77735e1f0057a3be1a05131d1aa3fe846c53ef8a9f97c1ba2782",
+        "args_preview": "{\"deliverable\": {\"summary\": \"Changed add() to return the sum, so the failing test now passes.\", \"changed_files\": [\"app.py\"], \"test_command\": \"pytest\"}}"
+      },
+      {
+        "seq": 29,
+        "ts": 1797217899.8057897,
+        "run_id": "run-audit-demo",
+        "type": "policy_decision",
+        "tool_call_id": "call_final",
+        "rule": "allow",
+        "decision": "ALLOW",
+        "actor": "gate:allow",
+        "reason": "all gate checks passed"
+      },
+      {
+        "seq": 30,
+        "ts": 1797217899.8113248,
+        "run_id": "run-audit-demo",
+        "type": "tool_finished",
+        "tool_call_id": "call_final",
+        "tool_name": "final_answer"
+      }
+    ]
+  }
+}

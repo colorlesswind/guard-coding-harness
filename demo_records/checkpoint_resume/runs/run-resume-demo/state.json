@@ -1,0 +1,89 @@
+{
+  "run_id": "run-resume-demo",
+  "task": "Make the test suite pass.",
+  "task_kind": "fix",
+  "budget": {
+    "max_steps": 24,
+    "max_tool_calls": 80,
+    "max_tokens": 300000,
+    "max_wall_seconds": 1800.0,
+    "steps_used": 3,
+    "tool_calls_used": 3,
+    "input_tokens": 0,
+    "output_tokens": 0
+  },
+  "status": "COMPLETED",
+  "stop_reason": "COMPLETED",
+  "stop_detail": "completed",
+  "plan": null,
+  "ops": [
+    {
+      "op_id": "op-d7947938a484",
+      "group_id": "g0001",
+      "tool_call_id": "call_write",
+      "tool_name": "apply_patch",
+      "path": "app.py",
+      "args_digest": "f5510b901d6fc553a2302ec32373a61625a9d6d9ae93014c6a23d52a413b3fde",
+      "before_hash": "ac7a746176691a1b7468176fd3d93f5e6761df7a63591dc41b6ce1854271e9be",
+      "after_hash": "00343e0c6ed72a80eac22f946acaead3d827b703ce5b4fd0c7d7e3383a18f4fd",
+      "expected_after_hash": null,
+      "backup_path": "D:\\develop\\guard-coding-harness\\demo_records\\checkpoint_resume\\runs\\run-resume-demo\\backups\\op-d7947938a484.bak",
+      "existed_before": true,
+      "state": "COMMITTED",
+      "error": null
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-18d3520c9e5b",
+      "tool_call_id": "call_tests",
+      "kind": "test_run",
+      "path": "all",
+      "start_line": null,
+      "end_line": null,
+      "content_digest": "223ab12042b151fbdb61ac58ec76302a01237372d5187ea1abee505df90785ed",
+      "preview": "============================= test session starts =============================\nplatform win32 -- Py\n... [318 chars truncated] ...\nw these durations.)\n============================== 1 passed in 0.02s ==============================\n",
+      "workspace_fingerprint": "2ab9518a9bffaff4160d7ee016f331cae24df39b23db6ffeb051fe2ee4959afb",
+      "passed": true,
+      "exit_code": 0,
+      "valid": true,
+      "invalidated_reason": null
+    }
+  ],
+  "approvals": [
+    {
+      "approval_id": "approval-f2ba3996fa38",
+      "tool_call_id": "call_write",
+      "tool_name": "apply_patch",
+      "arguments": {
+        "path": "app.py",
+        "old_text": "    return a - b",
+        "new_text": "    return a + b"
+      },
+      "args_digest": "f5510b901d6fc553a2302ec32373a61625a9d6d9ae93014c6a23d52a413b3fde",
+      "group_id": "g0001",
+      "created_at": 1797217922.6345205,
+      "granted": true,
+      "granted_by": "second-process-reviewer",
+      "consumed": true
+    }
+  ],
+  "deliverable": {
+    "summary": "Changed add() to return the sum, so the failing test now passes.",
+    "changed_files": [
+      "app.py"
+    ],
+    "test_command": "pytest"
+  },
+  "repeat_counts": {
+    "apply_patch:f5510b901d6fc553a2302ec32373a61625a9d6d9ae93014c6a23d52a413b3fde": 1,
+    "run_tests:7bd2a39369d803b229167b14599ac9dad7e31910a3c49b54607ab90a2c3ce96d": 1,
+    "final_answer:468b0c5d540c77735e1f0057a3be1a05131d1aa3fe846c53ef8a9f97c1ba2782": 1
+  },
+  "workspace_fingerprint": "2ab9518a9bffaff4160d7ee016f331cae24df39b23db6ffeb051fe2ee4959afb",
+  "started_at": 1797217922.5964146,
+  "updated_at": 1797217924.2033162,
+  "acceptance_failures": 0,
+  "attempt": 1,
+  "notes": []
+}

@@ -1,0 +1,61 @@
+{
+  "model": "deepseek-chat",
+  "api_base": "https://api.deepseek.com/v1",
+  "run_id": "run-fix-llm",
+  "run_dir": "D:\\develop\\guard-coding-harness\\demo_records\\complete_run_with_llm\\runs\\run-fix-llm",
+  "task": "The test suite fails. Read the code, fix the bug, and make the tests pass.",
+  "task_kind": "fix",
+  "status": "COMPLETED",
+  "stop_reason": "COMPLETED",
+  "success": true,
+  "deliverable": {
+    "summary": "app.add() used subtraction instead of addition, so add(1, 2) returned -1. Changed the return statement to a + b; the full suite now passes.",
+    "changed_files": [
+      "app.py"
+    ],
+    "test_command": "pytest"
+  },
+  "committed_paths": [
+    "app.py"
+  ],
+  "evidence": [
+    {
+      "kind": "test_run",
+      "path": "all",
+      "passed": false,
+      "valid": true
+    },
+    {
+      "kind": "read",
+      "path": "tests/test_app.py",
+      "passed": null,
+      "valid": true
+    },
+    {
+      "kind": "read",
+      "path": "app.py",
+      "passed": null,
+      "valid": true
+    },
+    {
+      "kind": "read",
+      "path": "app.py",
+      "passed": null,
+      "valid": true
+    },
+    {
+      "kind": "test_run",
+      "path": "all",
+      "passed": true,
+      "valid": true
+    }
+  ],
+  "steps_used": 7,
+  "tool_calls_used": 8,
+  "tokens": {
+    "input": 24541,
+    "output": 478
+  },
+  "checkpoints": 7,
+  "audit_events": 48
+}

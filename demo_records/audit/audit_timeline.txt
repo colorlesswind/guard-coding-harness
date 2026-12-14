@@ -1,0 +1,36 @@
+run_id: run-audit-demo
+events: 33
+
+  1 | 1797217899.155714 | run_started
+  2 | 1797217899.1703916 | tool_requested | tool_call_id=call_escape
+  3 | 1797217899.1733904 | policy_decision | tool_call_id=call_escape | rule=path_containment | decision=DENY | actor=gate:path_containment | reason=path escapes the workspace: 'artifacts/../../.env' resolves to D:\develop\guard-coding-harness\demo_records\audit\.env
+  4 | 1797217899.1836052 | step_finished
+  5 | 1797217899.1909838 | tool_requested | tool_call_id=call_read
+  6 | 1797217899.1919813 | policy_decision | tool_call_id=call_read | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+  7 | 1797217899.1984916 | evidence_recorded | tool_call_id=call_read | path=app.py
+  8 | 1797217899.2004898 | tool_finished | tool_call_id=call_read
+  9 | 1797217899.208306 | step_finished
+ 10 | 1797217899.2148142 | tool_requested | tool_call_id=call_write
+ 11 | 1797217899.2163718 | policy_decision | tool_call_id=call_write | rule=write_approval | decision=REQUIRE_APPROVAL | actor=gate:approval | reason=writing 'app.py' requires explicit human approval
+ 12 | 1797217899.2179306 | approval_requested | tool_call_id=call_write | approval_id=approval-6bc51fd573ea
+ 13 | 1797217899.2278986 | step_finished
+ 14 | 1797217899.2334032 | run_finished | status=WAITING_APPROVAL
+ 15 | 1797217899.238347 | approval_granted | tool_call_id=call_write | actor=audit-reviewer | approval_id=approval-6bc51fd573ea
+ 16 | 1797217899.244395 | resume_requested
+ 17 | 1797217899.2609088 | write_prepared | tool_call_id=call_write | path=app.py
+ 18 | 1797217899.2619083 | policy_decision | tool_call_id=call_write | rule=approval | decision=ALLOW | actor=human:approval | reason=approved by audit-reviewer
+ 19 | 1797217899.2634118 | approval_executed | tool_call_id=call_write | approval_id=approval-6bc51fd573ea
+ 20 | 1797217899.270417 | write_committed | tool_call_id=call_write | path=app.py
+ 21 | 1797217899.272417 | tool_finished | tool_call_id=call_write
+ 22 | 1797217899.2759252 | run_resumed
+ 23 | 1797217899.2844462 | tool_requested | tool_call_id=call_tests
+ 24 | 1797217899.286863 | policy_decision | tool_call_id=call_tests | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+ 25 | 1797217899.7877538 | evidence_recorded | tool_call_id=call_tests | path=all
+ 26 | 1797217899.7897468 | tool_finished | tool_call_id=call_tests
+ 27 | 1797217899.7972693 | step_finished
+ 28 | 1797217899.803777 | tool_requested | tool_call_id=call_final
+ 29 | 1797217899.8057897 | policy_decision | tool_call_id=call_final | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+ 30 | 1797217899.8113248 | tool_finished | tool_call_id=call_final
+ 31 | 1797217899.8188357 | acceptance_result | decision=ACCEPT
+ 32 | 1797217899.826346 | step_finished
+ 33 | 1797217899.832345 | run_finished | status=COMPLETED

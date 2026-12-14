@@ -1,0 +1,25 @@
+{
+  "process": "phase-2 (resume)",
+  "pid": 45084,
+  "run_id": "run-resume-demo",
+  "run_dir": "D:\\develop\\guard-coding-harness\\demo_records\\checkpoint_resume\\runs\\run-resume-demo",
+  "resumed_in_new_process": true,
+  "approval_id": "approval-f2ba3996fa38",
+  "status": "COMPLETED",
+  "stop_reason": "COMPLETED",
+  "success": true,
+  "steps_used_before_resume": 1,
+  "steps_used_after_resume": 3,
+  "committed_paths": [
+    "app.py"
+  ],
+  "file_sha256_before_resume": "ac7a746176691a1b7468176fd3d93f5e6761df7a63591dc41b6ce1854271e9be",
+  "file_sha256_after_resume": "00343e0c6ed72a80eac22f946acaead3d827b703ce5b4fd0c7d7e3383a18f4fd",
+  "patched_occurrences": 1,
+  "file_last_line": "    return a + b",
+  "checkpoints": [
+    "ckpt-0001.json",
+    "ckpt-0002.json",
+    "ckpt-0003.json"
+  ]
+}

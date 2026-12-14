@@ -1,0 +1,15 @@
+run_id: run-understand
+events: 12
+
+  1 | 1797217893.1526031 | run_started
+  2 | 1797217893.1682458 | tool_requested | tool_call_id=call_read
+  3 | 1797217893.1702392 | policy_decision | tool_call_id=call_read | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+  4 | 1797217893.1777685 | evidence_recorded | tool_call_id=call_read | path=app.py
+  5 | 1797217893.179595 | tool_finished | tool_call_id=call_read
+  6 | 1797217893.1857078 | step_finished
+  7 | 1797217893.1917098 | tool_requested | tool_call_id=call_final
+  8 | 1797217893.1932147 | policy_decision | tool_call_id=call_final | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+  9 | 1797217893.1980817 | tool_finished | tool_call_id=call_final
+ 10 | 1797217893.2054434 | acceptance_result | decision=ACCEPT
+ 11 | 1797217893.2124457 | step_finished
+ 12 | 1797217893.2179477 | run_finished | status=COMPLETED

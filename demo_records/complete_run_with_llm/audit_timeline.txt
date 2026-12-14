@@ -1,0 +1,51 @@
+run_id: run-fix-llm
+events: 48
+
+  1 | 1797218464.9036477 | run_started
+  2 | 1797218465.7790923 | tool_requested | tool_call_id=call_00_2IsYTb4AQoBlvNmgnsy20877
+  3 | 1797218465.7817152 | policy_decision | tool_call_id=call_00_2IsYTb4AQoBlvNmgnsy20877 | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+  4 | 1797218466.3608584 | evidence_recorded | tool_call_id=call_00_2IsYTb4AQoBlvNmgnsy20877 | path=all
+  5 | 1797218466.3633218 | tool_finished | tool_call_id=call_00_2IsYTb4AQoBlvNmgnsy20877
+  6 | 1797218466.3702962 | step_finished
+  7 | 1797218466.916512 | tool_requested | tool_call_id=call_00_CXxw0FSiDRFsKTcFCpem2270
+  8 | 1797218466.9185128 | policy_decision | tool_call_id=call_00_CXxw0FSiDRFsKTcFCpem2270 | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+  9 | 1797218466.9205177 | tool_requested | tool_call_id=call_01_y7VG4Lh797Ci69OXUOdY7904
+ 10 | 1797218466.9224985 | policy_decision | tool_call_id=call_01_y7VG4Lh797Ci69OXUOdY7904 | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+ 11 | 1797218466.9293468 | tool_finished | tool_call_id=call_00_CXxw0FSiDRFsKTcFCpem2270
+ 12 | 1797218466.9303489 | evidence_recorded | tool_call_id=call_01_y7VG4Lh797Ci69OXUOdY7904 | path=tests/test_app.py
+ 13 | 1797218466.932347 | tool_finished | tool_call_id=call_01_y7VG4Lh797Ci69OXUOdY7904
+ 14 | 1797218466.9393675 | step_finished
+ 15 | 1797218467.662725 | tool_requested | tool_call_id=call_00_Wesi5Zq38A1tq5DANIKM7190
+ 16 | 1797218467.6642747 | policy_decision | tool_call_id=call_00_Wesi5Zq38A1tq5DANIKM7190 | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+ 17 | 1797218467.6717293 | evidence_recorded | tool_call_id=call_00_Wesi5Zq38A1tq5DANIKM7190 | path=app.py
+ 18 | 1797218467.673444 | tool_finished | tool_call_id=call_00_Wesi5Zq38A1tq5DANIKM7190
+ 19 | 1797218467.6799018 | step_finished
+ 20 | 1797218468.3549833 | tool_requested | tool_call_id=call_00_o8HtHAASRmGOnBcMU8i26893
+ 21 | 1797218468.3570561 | policy_decision | tool_call_id=call_00_o8HtHAASRmGOnBcMU8i26893 | rule=write_approval | decision=REQUIRE_APPROVAL | actor=gate:approval | reason=writing 'app.py' requires explicit human approval
+ 22 | 1797218468.3580606 | approval_requested | tool_call_id=call_00_o8HtHAASRmGOnBcMU8i26893 | approval_id=approval-81e0a25cea4b
+ 23 | 1797218468.3690612 | step_finished
+ 24 | 1797218468.3751144 | run_finished | status=WAITING_APPROVAL
+ 25 | 1797218468.3788455 | approval_granted | tool_call_id=call_00_o8HtHAASRmGOnBcMU8i26893 | actor=llm-demo-reviewer | approval_id=approval-81e0a25cea4b
+ 26 | 1797218468.3858445 | resume_requested
+ 27 | 1797218468.402433 | write_prepared | tool_call_id=call_00_o8HtHAASRmGOnBcMU8i26893 | path=app.py
+ 28 | 1797218468.404042 | policy_decision | tool_call_id=call_00_o8HtHAASRmGOnBcMU8i26893 | rule=approval | decision=ALLOW | actor=human:approval | reason=approved by llm-demo-reviewer
+ 29 | 1797218468.4057992 | approval_executed | tool_call_id=call_00_o8HtHAASRmGOnBcMU8i26893 | approval_id=approval-81e0a25cea4b
+ 30 | 1797218468.4124563 | write_committed | tool_call_id=call_00_o8HtHAASRmGOnBcMU8i26893 | path=app.py
+ 31 | 1797218468.4142394 | tool_finished | tool_call_id=call_00_o8HtHAASRmGOnBcMU8i26893
+ 32 | 1797218468.4178042 | run_resumed
+ 33 | 1797218469.0207753 | tool_requested | tool_call_id=call_00_XrPPbkCgqestpKQk1zDm0692
+ 34 | 1797218469.0223515 | policy_decision | tool_call_id=call_00_XrPPbkCgqestpKQk1zDm0692 | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+ 35 | 1797218469.0291045 | evidence_recorded | tool_call_id=call_00_XrPPbkCgqestpKQk1zDm0692 | path=app.py
+ 36 | 1797218469.0309606 | tool_finished | tool_call_id=call_00_XrPPbkCgqestpKQk1zDm0692
+ 37 | 1797218469.0384717 | step_finished
+ 38 | 1797218469.7867334 | tool_requested | tool_call_id=call_00_R9sMmbckcap2g8plZ0he9361
+ 39 | 1797218469.7886028 | policy_decision | tool_call_id=call_00_R9sMmbckcap2g8plZ0he9361 | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+ 40 | 1797218470.3278446 | evidence_recorded | tool_call_id=call_00_R9sMmbckcap2g8plZ0he9361 | path=all
+ 41 | 1797218470.3298447 | tool_finished | tool_call_id=call_00_R9sMmbckcap2g8plZ0he9361
+ 42 | 1797218470.3392909 | step_finished
+ 43 | 1797218471.2241442 | tool_requested | tool_call_id=call_00_N8Fj6X88fDLiz1AACk3a8103
+ 44 | 1797218471.2262554 | policy_decision | tool_call_id=call_00_N8Fj6X88fDLiz1AACk3a8103 | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+ 45 | 1797218471.2314763 | tool_finished | tool_call_id=call_00_N8Fj6X88fDLiz1AACk3a8103
+ 46 | 1797218471.2381866 | acceptance_result | decision=ACCEPT
+ 47 | 1797218471.245703 | step_finished
+ 48 | 1797218471.2512474 | run_finished | status=COMPLETED

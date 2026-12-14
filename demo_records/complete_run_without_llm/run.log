@@ -1,0 +1,51 @@
+== scenario 1: understand (read-only) ==
+┌────────────────────────────────── New run ──────────────────────────────────┐
+│                                                                             │
+│ What does add() do?                                                         │
+│                                                                             │
+└─ ScriptedModel - scripted-demo ─────────────────────────────────────────────┘
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[Step 1: Duration 0.02 seconds]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Final answer: {"ok": true, "deliverable": {"summary": "The add() helper returns
+the difference, not the sum of its two arguments.", "findings": [{"path": 
+"app.py", "start_line": 4, "end_line": 5, "claim": "add returns a - b instead 
+of a + b", "evidence_call_id": "call_read"}], "unanswered": []}}
+[Step 2: Duration 0.02 seconds]
+[understand] status=COMPLETED stop=COMPLETED success=True
+[understand] run_dir=D:\develop\guard-coding-harness\demo_records\complete_run_without_llm\runs\run-understand
+[understand] deliverable: "The add() helper returns the difference, not the sum of its two arguments."
+
+== scenario 2: fix (approval + resume) ==
+┌────────────────────────────────── New run ──────────────────────────────────┐
+│                                                                             │
+│ Make the test suite pass.                                                   │
+│                                                                             │
+└─ ScriptedModel - scripted-demo ─────────────────────────────────────────────┘
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[Step 1: Duration 0.01 seconds]
+Agent interrupted.
+[fix/first-pass] status=WAITING_APPROVAL stop=WAITING_APPROVAL success=False
+[fix/first-pass] run_dir=D:\develop\guard-coding-harness\demo_records\complete_run_without_llm\runs\run-fix
+[fix] file untouched: True
+[fix] approved: approval-a9fe16263e1d
+┌────────────────────────────────── New run ──────────────────────────────────┐
+│                                                                             │
+│ Resume the interrupted run. Do not repeat work that is already recorded.    │
+│ Progress: 1 steps and 1 tool calls used; 7 steps remain.                    │
+│ Writes already applied: app.py                                              │
+│ Continue the task from here, then deliver final_answer.                     │
+│                                                                             │
+└─ ScriptedModel - scripted-demo ─────────────────────────────────────────────┘
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[Step 1: Duration 0.51 seconds]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Final answer: {"ok": true, "deliverable": {"summary": "Changed add() to return 
+the sum, so the failing test now passes.", "changed_files": ["app.py"], 
+"test_command": "pytest"}}
+[Step 2: Duration 0.02 seconds]
+[fix/resume] status=COMPLETED stop=COMPLETED success=True
+[fix/resume] run_dir=D:\develop\guard-coding-harness\demo_records\complete_run_without_llm\runs\run-fix
+[fix] file now: "    return a + b"
+[fix] committed ops: ['app.py']
+[fix] checkpoints: 3

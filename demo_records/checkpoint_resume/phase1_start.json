@@ -1,0 +1,17 @@
+{
+  "process": "phase-1 (start)",
+  "pid": 45884,
+  "run_id": "run-resume-demo",
+  "run_dir": "D:\\develop\\guard-coding-harness\\demo_records\\checkpoint_resume\\runs\\run-resume-demo",
+  "status": "WAITING_APPROVAL",
+  "stop_reason": "WAITING_APPROVAL",
+  "pending_approvals": [
+    "approval-f2ba3996fa38"
+  ],
+  "file_sha256": "ac7a746176691a1b7468176fd3d93f5e6761df7a63591dc41b6ce1854271e9be",
+  "file_last_line": "    return a - b",
+  "checkpoints": [
+    "ckpt-0001.json"
+  ],
+  "steps_used": 1
+}

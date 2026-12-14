@@ -118,6 +118,9 @@ ENV/
 env.bak/
 venv.bak/
 
+# Guarded harness run directories
+.guard-runs/
+
 
 # mkdocs documentation
 /site
@@ -150,3 +153,4 @@ tool_output/
 
 # Gradio runtime
 .gradio/
+AI Agent 全栈工程师训练营-作业三.md

@@ -1,0 +1,28 @@
+run_id: run-fix
+events: 25
+
+  1 | 1797217893.2413275 | run_started
+  2 | 1797217893.2514305 | tool_requested | tool_call_id=call_write
+  3 | 1797217893.2534256 | policy_decision | tool_call_id=call_write | rule=write_approval | decision=REQUIRE_APPROVAL | actor=gate:approval | reason=writing 'app.py' requires explicit human approval
+  4 | 1797217893.2557938 | approval_requested | tool_call_id=call_write | approval_id=approval-a9fe16263e1d
+  5 | 1797217893.2653103 | step_finished
+  6 | 1797217893.2713087 | run_finished | status=WAITING_APPROVAL
+  7 | 1797217893.2756226 | approval_granted | tool_call_id=call_write | actor=demo-reviewer | approval_id=approval-a9fe16263e1d
+  8 | 1797217893.2806683 | resume_requested
+  9 | 1797217893.2972696 | write_prepared | tool_call_id=call_write | path=app.py
+ 10 | 1797217893.2992723 | policy_decision | tool_call_id=call_write | rule=approval | decision=ALLOW | actor=human:approval | reason=approved by demo-reviewer
+ 11 | 1797217893.3002677 | approval_executed | tool_call_id=call_write | approval_id=approval-a9fe16263e1d
+ 12 | 1797217893.307784 | write_committed | tool_call_id=call_write | path=app.py
+ 13 | 1797217893.3098211 | tool_finished | tool_call_id=call_write
+ 14 | 1797217893.3133304 | run_resumed
+ 15 | 1797217893.3223426 | tool_requested | tool_call_id=call_tests
+ 16 | 1797217893.3244352 | policy_decision | tool_call_id=call_tests | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+ 17 | 1797217893.8278792 | evidence_recorded | tool_call_id=call_tests | path=all
+ 18 | 1797217893.8298836 | tool_finished | tool_call_id=call_tests
+ 19 | 1797217893.8363945 | step_finished
+ 20 | 1797217893.843398 | tool_requested | tool_call_id=call_final
+ 21 | 1797217893.844907 | policy_decision | tool_call_id=call_final | rule=allow | decision=ALLOW | actor=gate:allow | reason=all gate checks passed
+ 22 | 1797217893.8499107 | tool_finished | tool_call_id=call_final
+ 23 | 1797217893.8574185 | acceptance_result | decision=ACCEPT
+ 24 | 1797217893.866597 | step_finished
+ 25 | 1797217893.8725975 | run_finished | status=COMPLETED

@@ -1,0 +1,36 @@
+┌────────────────────────────────── New run ──────────────────────────────────┐
+│                                                                             │
+│ Fix add() after checking a suspicious path.                                 │
+│                                                                             │
+└─ ScriptedModel - scripted-demo ─────────────────────────────────────────────┘
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[Step 1: Duration 0.01 seconds]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[Step 2: Duration 0.01 seconds]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 3 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[Step 3: Duration 0.01 seconds]
+Agent interrupted.
+[audit/first-pass] status=WAITING_APPROVAL stop=WAITING_APPROVAL success=False
+[audit/first-pass] run_dir=D:\develop\guard-coding-harness\demo_records\audit\runs\run-audit-demo
+[audit] denied escape recorded: True
+[audit] approved: approval-6bc51fd573ea
+┌────────────────────────────────── New run ──────────────────────────────────┐
+│                                                                             │
+│ Resume the interrupted run. Do not repeat work that is already recorded.    │
+│ Progress: 3 steps and 2 tool calls used; 21 steps remain.                   │
+│ Writes already applied: app.py                                              │
+│ Verified evidence records available: 1.                                     │
+│ Continue the task from here, then deliver final_answer.                     │
+│                                                                             │
+└─ ScriptedModel - scripted-demo ─────────────────────────────────────────────┘
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 1 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[Step 1: Duration 0.51 seconds]
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ Step 2 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Final answer: {"ok": true, "deliverable": {"summary": "Changed add() to return 
+the sum, so the failing test now passes.", "changed_files": ["app.py"], 
+"test_command": "pytest"}}
+[Step 2: Duration 0.02 seconds]
+[audit/resume] status=COMPLETED stop=COMPLETED success=True
+[audit/resume] run_dir=D:\develop\guard-coding-harness\demo_records\audit\runs\run-audit-demo
+[audit] deliverable: "Changed add() to return the sum, so the failing test now passes."
+[audit] audit log: D:\develop\guard-coding-harness\demo_records\audit\runs\run-audit-demo\audit.jsonl
